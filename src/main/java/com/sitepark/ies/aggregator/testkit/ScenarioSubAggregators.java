@@ -28,7 +28,7 @@ import org.jspecify.annotations.Nullable;
  * {@code AggregatorFactory} does it.
  *
  * <p>The offered section types are those of the section type's {@code sectionTypes}, keyed by
- * their key there, and those of its {@code fixedSectionTypes}, keyed {@code #fixed:<position>}. A
+ * their key there, and those of its {@code fixedSectionTypes}, keyed {@code #fixed:<position>}, and its nested {@code iterableSectionTypeSelector}, keyed so. A
  * {@link SubAggregatorAware} aggregator gets an aggregator for each of them that runs in Java - the
  * class named by {@code aggregator.className}, if {@code classNameFor} and {@code moduleFor} do not
  * name another template - configured from that section type's own configuration, and built further
@@ -49,6 +49,9 @@ final class ScenarioSubAggregators {
 
   /** Key of the section types a container fixes by position. */
   static final String FIXED_SECTION_TYPES_KEY = "fixedSectionTypes";
+
+  /** Key of the nested inline container a section type runs for its own content. */
+  static final String ITERABLE_SELECTOR_KEY = "iterableSectionTypeSelector";
 
   /** Key of an object type's steps, each with its {@link #SECTION_TYPES_KEY}. */
   static final String STEPS_KEY = "steps";
@@ -198,6 +201,9 @@ final class ScenarioSubAggregators {
           offered.put(SubSectionTypesAware.FIXED_KEY_PREFIX + i, config);
         }
       }
+    }
+    if (sectionType.get(ITERABLE_SELECTOR_KEY) instanceof Map<?, ?> nested) {
+      offered.put(ITERABLE_SELECTOR_KEY, nested);
     }
     return offered;
   }
