@@ -40,6 +40,20 @@ class ScenarioSubAggregatorsTest {
   }
 
   @Test
+  void handsInTheNestedIterableSectionTypeSelectorUnderItsKey() {
+    PlacingProbeAggregator container =
+        context("testkit/placing-iterable-selector.json").aggregator(PlacingProbeAggregator.class);
+
+    assertThat(container.subAggregators()).containsOnlyKeys("iterableSectionTypeSelector");
+    assertThat(container.subSectionTypes()).containsOnlyKeys("iterableSectionTypeSelector");
+    assertThat(
+            ((SectionTypeProbeAggregator)
+                    container.subAggregators().get("iterableSectionTypeSelector"))
+                .sectionType())
+        .isEqualTo("inline");
+  }
+
+  @Test
   void configuresAChildFromItsOwnSectionType() {
     PlacingProbeAggregator container =
         context("testkit/placing.json").aggregator(PlacingProbeAggregator.class);
